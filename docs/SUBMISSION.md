@@ -45,17 +45,28 @@ What is proven live on Stellar testnet (all verified on Horizon):
   (`scripts/demo-replay.py`), plus a demo merchant whose `POST /buy`
   settles through the vault's guarded `pay` (live buy tx `dca4224d…`,
   ledger 6353553). The 5.00 USDC good pay settled with a RedStone tick
-  4,576 s old — past the old 7,200 s single bound, inside the new
-  43,200 s bound.
+  4,576 s old — past the old 7,200 s single bound, inside the new 43,200
+  s bound.
+
 - A live dashboard showing vault balance, caps, live oracle prices with
-  ages, deviation, guard verdict, and an append-only audit log (39 entries, including 4 clearly-marked simulations with outcome `simulated` and no tx hash).
-- 127/127 tests pass (cargo 50/50, merchant 21/21, dashboard 33/33, agent-connector 23/23).
-- Website harnesses at HEAD: create-vault smoke 91/91, app allowlist 30/30, auth 12/12 (incl. reload on every login/register/logout, demo reset on every demo login/logout), allowlist pre-check 8/8, try-guard 21/21.
+  ages, deviation, guard verdict, and an append-only audit log (39
+  entries, including 4 clearly-marked simulations with outcome
+  `simulated` and no tx hash).
+
+- 127/127 tests pass (cargo 50/50, merchant 21/21, dashboard 33/33,
+  agent-connector 23/23).
+
+- Website harnesses at HEAD: create-vault smoke 91/91, app allowlist
+  30/30, auth 12/12 (incl. reload on every login/register/logout, demo
+  reset on every demo login/logout), allowlist pre-check 8/8, try-guard
+  21/21.
+
 - **Price-band proof (Vault #8, 21 Dec 2026):** good pay $5
   (`976b9bc2…`, ledger 6363518) with both feeds inside the $0.95–$1.05
   band; forced block by tightening the band to $0.90–$0.95
   (`Error(Contract, #12)` + `blocked:price`/`out_of_band`, no tx hash);
   band restored; recovery pay $5 (`5848fd29…`, ledger 6363521).
+
 - **Per-agent session keys (Vault #9, 21 Dec 2026):** the owner grants
   one agent a scoped key (1 USDC/tx, 5 USDC/day, 7-day expiry) and the
   agent pays with its OWN key via `agent_pay` — good agent pay $1
@@ -63,62 +74,63 @@ What is proven live on Stellar testnet (all verified on Horizon):
   forced block on a $5 attempt (`Error(Contract, #15)`
   `AgentOverPerTxCap`, no tx hash); revoke; post-revoke block
   (`Error(Contract, #13)` `AgentNotAuthorized`, no tx hash); owner pay
-  $1 (`bd2cb31e…`, ledger 6364019); re-grant; and a $1 agent pay
-  through the MCP server in agent mode (`e519c863…`, ledger 6364053).
+  $1 (`bd2cb31e…`, ledger 6364019); re-grant; and a $1 agent pay through
+  the MCP server in agent mode (`e519c863…`, ledger 6364053).
 
-**Product surface (added 21 Dec 2026):** an MCP server (`agent_connector/`)
-exposes the vault as four real tools — `get_balance`, `get_guard_status`,
-`get_limits`, `pay` — so an agent connects with no API key (it runs the
-server, which signs with the owner's local key). Proven live via MCP:
-pay 0.01 USDC vault → merchant, tx
-`afdbb92cf2997f388e87ef74dd8e73c523d8fe7a2548f6bb85a4f747c1d2d54c`,
-ledger 6355064. The website
-(https://guardorbit.vercel.app) also has a real Pay
-flow — Varial Wallet, testnet, owner only (the contract requires the owner's
-signature). Proven end-to-end on 21 Dec 2026: the developer set up
-Vault #2 in Varial Wallet (init, set_guard, add_recipient, ledgers
-6362875/6362877/6362879) and paid 0.01 USDC to the merchant from the
-website, tx `24bdb5e4b66ab8576b6b1da4372ca996d7b129508ad54e10487f946f7e5624de`,
+**Product surface (added 21 Dec 2026):** an MCP server
+(`agent_connector/`) exposes the vault as four real tools —
+`get_balance`, `get_guard_status`, `get_limits`, `pay` — so an agent
+connects with no API key (it runs the server, which signs with the
+owner's local key). Proven live via MCP: pay 0.01 USDC vault → merchant,
+tx `afdbb92cf2997f388e87ef74dd8e73c523d8fe7a2548f6bb85a4f747c1d2d54c`,
+ledger 6355064. The website (https://guardorbit.vercel.app) also has a
+real Pay flow — Varial Wallet, testnet, owner only (the contract
+requires the owner's signature). Proven end-to-end on 21 Dec 2026: the
+developer set up Vault #2 in Varial Wallet (init, set_guard,
+add_recipient, ledgers 6362875/6362877/6362879) and paid 0.01 USDC to
+the merchant from the website, tx
+`24bdb5e4b66ab8576b6b1da4372ca996d7b129508ad54e10487f946f7e5624de`,
 ledger 6362892. Full detail: `docs/AGENT_CONNECTOR.md`.
 
-**Create your own vault (added 21 Dec 2026, merged to live the same day):** any visitor can deploy
-their own vault from the website — connect Varial Wallet on testnet, the
-page checks their testnet XLM live (friendbot link prefilled under
-~1 XLM), then 4 signatures, each simulated first: upload the tracked
-0.6.1 wasm (SHA-256 checked before building), create the contract
-(address read from the simulation's return value), init (owner =
-visitor, caps 5 / 20 USDC, 1-year expiry), set_guard (Reflector +
-RedStone, defaults 3600 / 43200 s, 200 bps, band $0.95–$1.05).
-The allowlist starts empty — the owner adds their own recipients in
-the Allowlist section, each with a note (keterangan); the section
-shows the selected vault's real allowlist, read live with
+**Create your own vault (added 21 Dec 2026, merged to live the same
+day):** any visitor can deploy their own vault from the website —
+connect Varial Wallet on testnet, the page checks their testnet XLM live
+(friendbot link prefilled under ~1 XLM), then 4 signatures, each
+simulated first: upload the tracked 0.6.1 wasm (SHA-256 checked before
+building), create the contract (address read from the simulation's
+return value), init (owner = visitor, caps 5 / 20 USDC, 1-year expiry),
+set_guard (Reflector + RedStone, defaults 3600 / 43200 s, 200 bps, band
+$0.95–$1.05). The allowlist starts empty — the owner adds their own
+recipients in the Allowlist section, each with a note (keterangan); the
+section shows the selected vault's real allowlist, read live with
 `get_allowlist`, and Pay pays the recipient chosen in its "Pay to"
-picker. The vault is remembered in the browser as
-“My vault” and joins the vault picker; funding it with testnet USDC
-is manual (friendbot + Circle faucet checklist on the page). Proven live on 21 Dec 2026 from a phone: the developer created a
-second vault from the page (`CDBUR463CDMK36JM3G5SQZZSL7AWLI4ZT4LUIIQK4KI26OOS4WXII6VX`,
-created 21:03 WIB, owner a new Varial Wallet address) — upload, create, init,
-set_guard, each simulated first — then funded it with the on-page Deposit
-button (20 USDC SAC transfer, tx `85122a96…`, 21:41:02 WIB) and paid five
-times to the developer's own wallet as merchant ($1, $3, $5, $5, $5; txs `c0267e2a…`,
-`e41c6540…`, `01fa631b…`, `b3e02ef4…`, `61760474…`, 21:41–21:42 WIB). The
-vault ended at 1.00 USDC, spent 19.00/20 for the day. A first vault
-(`CB36…53V4`, created 20:22 WIB) proved the same flow earlier that day.
-The allowlist starts empty; the owner adds/removes recipients with a note,
-the page reads the live allowlist with `get_allowlist`, and Pay pays the
-recipient chosen in its "Pay to" picker. Website harnesses at HEAD:
+picker. The vault is remembered in the browser as “My vault” and joins
+the vault picker; funding it with testnet USDC is manual (friendbot +
+Circle faucet checklist on the page).
+
+Proven live on 21 Dec 2026 from a phone: the developer created a second
+vault from the page
+(`CDBUR463CDMK36JM3G5SQZZSL7AWLI4ZT4LUIIQK4KI26OOS4WXII6VX`, created
+21:03 WIB, owner a new Varial Wallet address) — upload, create, init,
+set_guard, each simulated first — then funded it with the on-page
+Deposit button (20 USDC SAC transfer, tx `85122a96…`, 21:41:02 WIB) and
+paid five times to the developer's own wallet as merchant ($1, $3, $5,
+$5, $5; txs `c0267e2a…`, `e41c6540…`, `01fa631b…`, `b3e02ef4…`,
+`61760474…`, 21:41–21:42 WIB). The vault ended at 1.00 USDC, spent
+19.00/20 for the day. A first vault (`CB36…53V4`, created 20:22 WIB)
+proved the same flow earlier that day. Website harnesses at HEAD:
 create-vault smoke 91/91, app allowlist 30/30, auth 12/12, allowlist
 pre-check 8/8, try-guard 21/21.
 
-Honest limits, stated in the README: the merchant's HTTP layer is a plain
-`POST /buy` trigger, not a spec x402/MPP flow — those protocols settle by
-direct SAC transfer, which would bypass the vault's guard and caps, so they
-were deliberately not routed through. The vault is hand-rolled; OpenZeppelin
-`stellar-accounts` was evaluated and not adopted for these phases (SDK
-mismatch, no allowlist/cap-delay policies). Testnet only, no real funds.
-Accounts are stored in the browser only (no backend yet): a registered
-account works in the browser where it was created; the judges' demo account
-works in any browser.
+Honest limits, stated in the README: the merchant's HTTP layer is a
+plain `POST /buy` trigger, not a spec x402/MPP flow — those protocols
+settle by direct SAC transfer, which would bypass the vault's guard and
+caps, so they were deliberately not routed through. The vault is
+hand-rolled; OpenZeppelin `stellar-accounts` was evaluated and not
+adopted for these phases (SDK mismatch, no allowlist/cap-delay
+policies). Testnet only, no real funds. Accounts are stored in the
+browser only (no backend yet): a registered account works in the browser
+where it was created; the judges' demo account works in any browser.
 
 ## Repository
 
