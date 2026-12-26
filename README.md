@@ -327,7 +327,7 @@ Full receipts: [`docs/PROGRESS.md`](docs/PROGRESS.md).
   **Tests: 127/127** (cargo 50/50, merchant 21/21, dashboard 33/33,
   agent-connector 23/23).
 - **Next:** smart-account identity layer (see below) and DoraHacks
-  submission (draft: [`docs/SUBMISSION_DRAFT.md`](docs/SUBMISSION_DRAFT.md)).
+  submission ([`docs/SUBMISSION.md`](docs/SUBMISSION.md)).
 
 ## What Is Real, What Is Not
 

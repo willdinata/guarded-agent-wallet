@@ -3,7 +3,7 @@
 All assets below are REAL captures of the live Guard Orbit testnet
 deployment. Nothing is faked, staged, generated, or stock footage. No USDC
 was spent to make any of them: no `demo-replay.py` run, no merchant buy,
-no deploy, no on-chain invoke. `README.md`, `SUBMISSION_DRAFT.md` and
+no deploy, no on-chain invoke. `README.md`, `SUBMISSION.md` and
 `PROGRESS.md` were not touched.
 
 ## Assets

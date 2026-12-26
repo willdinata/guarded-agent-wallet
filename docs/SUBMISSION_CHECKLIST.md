@@ -3,7 +3,7 @@
 - **Submit: 26 Dec siang** — Will reads and understands the draft first (plan moved up from 27 Dec). **Deadline: 30 Dec 2026, 03:00 WIB** (29 Dec 20:00 UTC).
 - **Repo:** https://github.com/willdinata/guard-orbit — public, branch master.
 - **Live site:** https://guardorbit.vercel.app — verified HTTP 200 on 26 Dec 2026, current versions (app.js?v=13, auth.js?v=12, soroban.bundle.js?v=13, create-vault.bundle.js?v=11, style.css?v=9, dashboard.js?v=4).
-- **Draft:** `docs/SUBMISSION_DRAFT.md` — cleaned 26 Dec 2026: pure submission text now, nothing in it is addressed to Will. All process notes for Will live in this checklist.
+ - **Submission:** `docs/SUBMISSION.md` — cleaned 26 Dec 2026: pure submission text now, nothing in it is addressed to Will. All process notes for Will live in this checklist.
 - **Demo script:** `docs/DEMO_SCRIPT.md` — rewritten 25 Dec 2026, website-first (phone clips + terminal replay).
 
 ## Ready — no action needed
@@ -22,7 +22,7 @@
 - [ ] **Confidentiality scope** (open since 21 Dec) — video visibility DECIDED 26 Dec 2026 (Unlisted). Remaining: whether the demo account stays on the site. Repo + site are already public.
 - [x] **Independent code-review fix #1** (checked_mul, lib.rs line 447) — DONE 25 Dec 2026. Fix applied + 2 new unit tests (both fail on old code, pass on new) + Vault #10 deployed and proven (`CDIXV7DX57QOLS2CCILMDPMJRGJSXK3SKTP3ITS6DNTJ5WYFSZVNPZQF`, good pay $5 tx `569a042b…` ledger 6424292, forced #12 block, recovery pay $5 tx `dd2ada03…` ledger 6424295). Website now deploys the 0.6.1 wasm for new vaults. Tests 127/127 (cargo 50/50).
 - [x] **Website-review Low findings #2/#3/#4** — DONE 25 Dec 2026. #2 legacy vault fallback lines dropped (app.js; fresh account with only legacy keys starts empty, harness CASE H). #3 gate warning line added (index.html: "don't reuse a password from another account"). #4 add/remove check the rendered allowlist before building the tx (soroban.js `lastAllowlist`; new harness `scripts/test-allowlist-precheck.cjs` 8/8: no-op add/remove blocked before Varial Wallet, real ones reach buildTx). Live: app.js?v=13, soroban.bundle.js?v=13, create-vault.bundle.js?v=11.
-- [ ] **Final draft review** — Will's word (21 Dec): discuss the final draft before submission, many changes expected. Read `docs/SUBMISSION_DRAFT.md` and say what to change.
+- [ ] **Final draft review** — Will's word (21 Dec): discuss the final draft before submission, many changes expected. Read `docs/SUBMISSION.md` and say what to change.
 - [ ] **Submit step (26 Dec)** — Create Build on DoraHacks → organizer questions (Telegram group Yes, @pewpewcoin, Terms tick) → Submit for Review. Say "go" and Minju runs it, then reports the Build URL + status. Don't leave it to the last hour; the demo replay needs daily-cap headroom on Vault #7 (20 USDC/day, resets daily).
 
 ## Open / nice-to-have — not blocking submit
